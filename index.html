@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panini Bakery & Cakes — Dallas' Premier Wedding & Celebration Cake Bakery</title>
+<meta name="description" content="Family-owned bakery in Dallas near the Park Cities. Custom wedding cakes, celebration cakes, groom's cakes, decorated cookies & cupcakes since 1994. Founded by classically-trained pastry chef Jeff Rotundo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blush: #f8e8e8;
+  --rose: #c9707d;
+  --deep-rose: #a04050;
+  --gold: #c8a45e;
+  --gold-light: #dcc07a;
+  --cream: #fdf6f0;
+  --charcoal: #2a2025;
+  --dark: #1a1015;
+  --soft-pink: #f3d5d5;
+  --white: #ffffff;
+  --text: #3a2a30;
+  --text-light: #7a6a70;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  background: var(--charcoal);
+  color: var(--blush);
+  padding: 10px 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.5px;
+}
+
+.top-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.top-bar a {
+  color: var(--gold-light);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.top-bar a:hover { color: var(--gold); }
+
+.top-bar .today-highlight {
+  background: var(--deep-rose);
+  color: var(--white);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ===== NAVIGATION ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(253, 246, 240, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(200, 164, 94, 0.15);
+  transition: box-shadow 0.3s;
+}
+
+.navbar.scrolled { box-shadow: 0 4px 30px rgba(42, 32, 37, 0.08); }
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 75px;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--charcoal);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.nav-logo span {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--rose);
+  display: block;
+  margin-top: -6px;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--rose);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--rose); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--rose) !important;
+  color: var(--white) !important;
+  padding: 10px 24px !important;
+  border-radius: 30px;
+  font-weight: 500 !important;
+  letter-spacing: 0.5px !important;
+  transition: all 0.3s !important;
+}
+
+.nav-cta:hover { background: var(--deep-rose) !important; }
+.nav-cta::after { display: none !important; }
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--charcoal);
+  margin: 5px 0;
+  transition: 0.3s;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=1200&auto=format') center/cover;
+  opacity: 0.4;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(26,16,21,0.85) 0%, rgba(160,64,80,0.4) 50%, rgba(26,16,21,0.7) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-text { color: var(--white); }
+
+.hero-tag {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.2rem;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.8rem;
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  margin: 20px 0 36px;
+  line-height: 1.6;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 36px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover { background: var(--deep-rose); transform: translateY(-2px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 36px;
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-image {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-image-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(26,16,21,0.8);
+  backdrop-filter: blur(10px);
+  padding: 12px 20px;
+  border-radius: 12px;
+  color: var(--white);
+  font-size: 0.8rem;
+}
+
+.hero-image-badge strong {
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  display: block;
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  background: var(--charcoal);
+  padding: 0;
+}
+
+.stats-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-item {
+  padding: 32px 24px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  padding: 100px 24px;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 12px;
+}
+
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: var(--rose);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--charcoal);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rose);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+/* ===== ABOUT ===== */
+.about-section { background: var(--white); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.about-image {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.about-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.about-image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  background: linear-gradient(transparent, rgba(26,16,21,0.8));
+  color: var(--white);
+}
+
+.about-image-overlay span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.about-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--charcoal);
+}
+
+.about-text p {
+  margin-bottom: 16px;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+.about-quote {
+  border-left: 3px solid var(--gold);
+  padding: 16px 24px;
+  margin: 24px 0;
+  background: var(--cream);
+  border-radius: 0 12px 12px 0;
+}
+
+.about-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--charcoal) !important;
+  line-height: 1.6;
+}
+
+/* ===== SPECIALTIES / SERVICES ===== */
+.specialties-section { background: var(--cream); }
+
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.specialty-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(42, 32, 37, 0.06);
+  transition: all 0.4s;
+}
+
+.specialty-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(42, 32, 37, 0.12);
+}
+
+.specialty-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.specialty-card-content {
+  padding: 28px;
+}
+
+.specialty-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 10px;
+}
+
+.specialty-card p {
+  font-size: 0.92rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ===== FLAVORS ===== */
+.flavors-section {
+  background: var(--charcoal);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.flavors-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(200,164,94,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.flavors-section .section-tag { color: var(--gold-light); }
+.flavors-section .section-tag::before { background: var(--gold); }
+.flavors-section .section-title { color: var(--white); }
+.flavors-section .section-title em { color: var(--gold-light); }
+.flavors-section .section-desc { color: rgba(255,255,255,0.6); }
+
+.flavors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 50px;
+}
+
+.flavor-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  transition: all 0.4s;
+}
+
+.flavor-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(200,164,94,0.3);
+  transform: translateY(-4px);
+}
+
+.flavor-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 1.5rem;
+}
+
+.flavor-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.flavor-card p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+
+/* ===== MENU / PRICING ===== */
+.menu-section { background: var(--white); }
+
+.menu-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 40px 0 30px;
+  flex-wrap: wrap;
+}
+
+.menu-tab {
+  padding: 10px 24px;
+  border: 1.5px solid var(--soft-pink);
+  border-radius: 30px;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.menu-tab:hover, .menu-tab.active {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--white);
+}
+
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  background: var(--cream);
+  border-radius: 12px;
+  transition: all 0.3s;
+  gap: 16px;
+}
+
+.menu-item:hover {
+  background: var(--blush);
+}
+
+.menu-item-info h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+
+.menu-item-info p {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.menu-item-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+/* ===== REVIEWS ===== */
+.reviews-section { background: var(--blush); }
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 50px;
+}
+
+.review-card {
+  background: var(--white);
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(42,32,37,0.06);
+}
+
+.review-stars {
+  color: var(--gold);
+  font-size: 1rem;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.review-author {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.review-source {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* ===== LOCATION ===== */
+.location-section { background: var(--white); }
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin-top: 50px;
+  align-items: start;
+}
+
+.location-info-card {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 40px;
+}
+
+.location-info-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+
+.location-detail {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.location-detail-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: var(--rose);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1rem;
+}
+
+.location-detail-text h4 {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.location-detail-text p {
+  font-size: 0.88rem;
+  color: var(--text-light);
+}
+
+.location-detail-text a {
+  color: var(--rose);
+  text-decoration: none;
+}
+
+.location-hours {
+  margin-top: 24px;
+}
+
+.location-hours h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: var(--charcoal);
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(200,164,94,0.15);
+  font-size: 0.88rem;
+}
+
+.hours-row .day { font-weight: 500; color: var(--charcoal); }
+.hours-row .time { color: var(--text-light); }
+.hours-row.today { color: var(--rose); font-weight: 600; }
+.hours-row.today .day, .hours-row.today .time { color: var(--rose); }
+.hours-row.closed .time { color: var(--text-light); font-style: italic; }
+
+.location-map {
+  border-radius: 20px;
+  overflow: hidden;
+  height: 100%;
+  min-height: 450px;
+  box-shadow: 0 8px 30px rgba(42,32,37,0.1);
+}
+
+.location-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  border: none;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background: linear-gradient(135deg, var(--charcoal) 0%, var(--dark) 100%);
+  padding: 100px 24px;
+  text-align: center;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(201,112,125,0.15) 0%, transparent 60%);
+  border-radius: 50%;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.cta-content h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+.cta-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.5);
+  padding: 60px 24px 30px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-brand .nav-logo {
+  color: var(--white);
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.footer-brand p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.footer-col h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--gold-light); }
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.footer-social a:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+  background: rgba(201,112,125,0.1);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ===== ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 40px; }
+  .hero-image { max-height: 400px; }
+  .hero-image img { height: 400px; }
+  .hero h1 { font-size: 3.2rem; }
+  .hero h1 em { font-size: 2.8rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .specialties-grid { grid-template-columns: repeat(2, 1fr); }
+  .flavors-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .location-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .top-bar-inner { justify-content: center; text-align: center; }
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 24px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(200,164,94,0.15);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+  .hero { min-height: 70vh; }
+  .hero h1 { font-size: 2.4rem; }
+  .hero h1 em { font-size: 2rem; }
+  .hero-sub { font-size: 1.1rem; }
+  .section-title { font-size: 2.2rem; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .specialties-grid { grid-template-columns: 1fr; }
+  .flavors-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .cta-content h2 { font-size: 2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span>6063 Sherry Ln, Dallas, TX 75225</span>
+    <span>
+      <span class="today-highlight">Now Booking 2026</span>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="tel:2143631225">214-363-1225</a>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="mailto:paninibakery@yahoo.com">paninibakery@yahoo.com</a>
+    </span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Panini<span>Bakery & Cakes</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#flavors">Flavors</a></li>
+      <li><a href="#menu">Order</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Visit</a></li>
+      <li><a href="#contact" class="nav-cta">Book a Tasting</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-tag">Dallas · Since 1994</span>
+      <h1>Every Cake<br>Tells <em>Your Story</em></h1>
+      <p class="hero-sub">Handcrafted wedding cakes, celebration cakes & sweet treats from a classically-trained pastry chef. Family-owned in the Park Cities for over 30 years.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Schedule a Consultation</a>
+        <a href="#specialties" class="btn-outline">Explore Our Cakes</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=800&auto=format" alt="Elegant wedding cake with floral decorations" loading="lazy">
+      <div class="hero-image-badge">
+        <strong>4.7 ★ on Google</strong>
+        93 Reviews · 117 on Yelp
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Years of Craft</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number">4.7★</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number">4.1K</div>
+      <div class="stat-label">Instagram Followers</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-number">210+</div>
+      <div class="stat-label">Reviews Across Platforms</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="section-inner">
+    <div class="section-tag reveal">Our Story</div>
+    <div class="section-title reveal">A Family Tradition of<br><em>Handcrafted Cakes</em></div>
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=1200&auto=format" alt="Elegant bakery interior with warm lighting" loading="lazy">
+        <div class="about-image-overlay">
+          <span>Jeff & Sophie Rotundo — Your neighborhood bakers since 1994</span>
+        </div>
+      </div>
+      <div class="about-text reveal reveal-delay-1">
+        <h3>Founded by a Classically-Trained Pastry Chef</h3>
+        <p>Pastry Chef and Owner Jeff Rotundo started Panini Wedding Cakes in 1994 after years of working in hotels, restaurants, and corporate settings. In 2000, the retail location of Panini Bakery was opened on Sherry Lane near the Park Cities, and it's been a neighborhood tradition ever since.</p>
+        <p>Jeff was later joined by his wife Sophie, who quit her job to concentrate on wedding cake designs and managing the shop. Together, they've built a bakery that Dallas brides and families return to generation after generation.</p>
+        <div class="about-quote">
+          <p>"We limit the number of orders we accept each weekend, so that every wedding cake gets all the special attention it deserves."</p>
+        </div>
+        <p>What sets Panini apart? Every cake is uniquely designed for each couple. With handcrafted mousses and real buttercream, each creation is truly a dessert — not just decoration. Brides are often pleasantly surprised by the value and quality Panini offers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="section specialties-section" id="specialties">
+  <div class="section-inner">
+    <div class="section-tag reveal">What We Create</div>
+    <div class="section-title reveal">Cakes for Every <em>Celebration</em></div>
+    <p class="section-desc reveal">From stunning seven-tier wedding masterpieces to playful groom's cakes and elegant celebrations — every Panini cake is a work of art.</p>
+
+    <div class="specialties-grid">
+      <div class="specialty-card reveal">
+        <img src="https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&auto=format" alt="Elegant multi-tier wedding cake with flowers" loading="lazy">
+        <div class="specialty-card-content">
+          <h3>Wedding Cakes</h3>
+          <p>Stunning centerpieces uniquely designed for each couple. From seven-tier buttercream masterpieces inspired by the bride's dress to vintage heart-shaped single-tiers, each cake is one of a kind.</p>
+        </div>
+      </div>
+      <div class="specialty-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=800&auto=format" alt="Custom celebration cake with elegant decorations" loading="lazy">
+        <div class="specialty-card-content">
+          <h3>Celebration Cakes</h3>
+          <p>Birthdays, baby showers, christenings, anniversaries, and everything in between. Couples who started with wedding cakes return for every milestone their family celebrates.</p>
+        </div>
+      </div>
+      <div class="specialty-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=800&auto=format" alt="Creative groom's cake design" loading="lazy">
+        <div class="specialty-card-content">
+          <h3>Groom's Cakes</h3>
+          <p>From towering UT Longhorn clock towers to sports-themed masterpieces, our groom's cakes are as creative and unique as the groom himself. The showstopper of every reception.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE FLAVORS -->
+<section class="section flavors-section" id="flavors">
+  <div class="section-inner">
+    <div class="section-tag reveal">Signature Flavors</div>
+    <div class="section-title reveal">Crafted with Handmade<br><em>Mousses & Real Buttercream</em></div>
+    <p class="section-desc reveal">Our cakes are really nice desserts — layering moist cake with handcrafted mousses and real buttercream. Every flavor is perfected, not just presented.</p>
+
+    <div class="flavors-grid">
+      <div class="flavor-card reveal">
+        <div class="flavor-icon">🍫</div>
+        <h4>White Chocolate<br>Raspberry Mousse</h4>
+        <p>Vanilla cake layered with white chocolate mousse dotted with fresh raspberries, iced in vanilla buttercream</p>
+      </div>
+      <div class="flavor-card reveal reveal-delay-1">
+        <div class="flavor-icon">🍓</div>
+        <h4>Strawberry Cream</h4>
+        <p>Vanilla cake filled with fresh whipped cream and fresh strawberries, iced in vanilla buttercream</p>
+      </div>
+      <div class="flavor-card reveal reveal-delay-2">
+        <div class="flavor-icon">🥜</div>
+        <h4>Toasted Almond<br>Buttercream</h4>
+        <p>A classic flavor featuring perfectly toasted almond notes in rich, smooth buttercream</p>
+      </div>
+      <div class="flavor-card reveal reveal-delay-1">
+        <div class="flavor-icon">🖤</div>
+        <h4>Dark Chocolate Mousse</h4>
+        <p>Chocolate cake layered with dark chocolate mousse, iced in chocolate buttercream — pure indulgence</p>
+      </div>
+      <div class="flavor-card reveal reveal-delay-2">
+        <div class="flavor-icon">☕</div>
+        <h4>Cappuccino Mousse</h4>
+        <p>Chocolate cake layered with cappuccino mousse, iced in cappuccino buttercream — sophisticated and bold</p>
+      </div>
+      <div class="flavor-card reveal reveal-delay-3">
+        <div class="flavor-icon">🎩</div>
+        <h4>Black Velvet</h4>
+        <p>A Panini signature — a dark, elegant twist on the classic red velvet, rich and memorable</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU / ORDER ONLINE -->
+<section class="section menu-section" id="menu">
+  <div class="section-inner">
+    <div class="section-tag reveal">Order Online</div>
+    <div class="section-title reveal">Signature Cakes <em>& Treats</em></div>
+    <p class="section-desc reveal">Our signature cakes are available for online ordering. For custom wedding and celebration designs, schedule a personal consultation.</p>
+
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-tab="ten-inch">10" Cakes</button>
+      <button class="menu-tab" data-tab="six-inch">6" Cakes</button>
+      <button class="menu-tab" data-tab="treats">Treats & Cupcakes</button>
+    </div>
+
+    <div class="menu-panel active" id="ten-inch">
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div class="menu-item-info">
+            <h4>Cappuccino Mousse Cake</h4>
+            <p>3 layers of chocolate cake and 2 layers of cappuccino mousse, iced in cappuccino buttercream</p>
+          </div>
+          <div class="menu-item-price">$115</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-1">
+          <div class="menu-item-info">
+            <h4>Dark Chocolate Mousse Cake</h4>
+            <p>3 layers of chocolate cake and 2 layers of dark chocolate mousse, iced in chocolate buttercream</p>
+          </div>
+          <div class="menu-item-price">$115</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-2">
+          <div class="menu-item-info">
+            <h4>Strawberry Cream Cake</h4>
+            <p>3 layers of vanilla cake filled with fresh whipped cream and fresh strawberries, iced in vanilla buttercream</p>
+          </div>
+          <div class="menu-item-price">$115</div>
+        </div>
+        <div class="menu-item reveal reveal-delay-3">
+          <div class="menu-item-info">
+            <h4>White Chocolate Raspberry Mousse Cake</h4>
+            <p>3 layers of vanilla cake and 2 layers of white chocolate mousse dotted with fresh raspberries</p>
+          </div>
+          <div class="menu-item-price">$115</div>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-item-info">
+            <h4>Tasting Box</h4>
+            <p>Samples of all 6 signature flavors — perfect before choosing your wedding cake</p>
+          </div>
+          <div class="menu-item-price">$30</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="six-inch">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Dark Chocolate Mousse Cake</h4>
+            <p>3 layers of rich chocolate cake filled with dark chocolate mousse, iced in chocolate buttercream</p>
+          </div>
+          <div class="menu-item-price">$85</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>White Chocolate Raspberry Mousse Cake</h4>
+            <p>3 layers of vanilla cake filled with white chocolate mousse dotted with fresh raspberries</p>
+          </div>
+          <div class="menu-item-price">$85</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Cappuccino Mousse Cake</h4>
+            <p>3 layers of rich chocolate cake filled with cappuccino mousse, iced in cappuccino buttercream</p>
+          </div>
+          <div class="menu-item-price">$85</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Strawberry Cream Cake</h4>
+            <p>3 layers of vanilla cake filled with fresh strawberries and fresh whipped cream</p>
+          </div>
+          <div class="menu-item-price">$85</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Tasting Box</h4>
+            <p>Samples of all 6 signature flavors — try before you choose</p>
+          </div>
+          <div class="menu-item-price">$30</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="treats">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Decorated Cookies</h4>
+            <p>Shortbread cookies iced with royal icing, individually wrapped with ribbon. Min. 2 dozen, 1-2 weeks advance.</p>
+          </div>
+          <div class="menu-item-price">From $9/ea</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>6 Vanilla Cupcakes</h4>
+            <p>Vanilla cupcakes with buttercream in your choice of flavor — vanilla, chocolate, cappuccino, almond, lemon, or confetti</p>
+          </div>
+          <div class="menu-item-price">$24</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>6 Chocolate Cupcakes</h4>
+            <p>Rich chocolate cupcakes with buttercream in your choice of flavor — indulgent and perfect for any occasion</p>
+          </div>
+          <div class="menu-item-price">$27</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Custom Cupcakes</h4>
+            <p>Add fun sprinkles or custom details for celebrations. Mini cupcakes also available. Min. 2 dozen, 1-2 weeks notice.</p>
+          </div>
+          <div class="menu-item-price">Call</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" id="reviews">
+  <div class="section-inner">
+    <div class="section-tag reveal">What People Say</div>
+    <div class="section-title reveal">Loved by Dallas <em>Families</em></div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"They were beautiful, flavorful, and so incredibly delicious. Perfect flavor, moist, and not too sweet — just right. Everyone at Panini was amazing and so helpful!"</p>
+        <div class="review-author">Yelp Reviewer</div>
+        <div class="review-source">Yelp · 4.5/5 from 117 reviews</div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Very nice bakery in Dallas. Lots of cakes, cookies, cupcakes and other treats. People there are always sweet! Wedding cakes in the window are stunning — true artistry."</p>
+        <div class="review-author">TripAdvisor Reviewer</div>
+        <div class="review-source">TripAdvisor · 4.7/5 from 19 reviews</div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Our wedding cake from Panini was absolutely gorgeous and tasted even better than it looked. We've been back for every birthday and baby shower since. They're part of our family's celebrations now."</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-source">Google · 4.7/5 from 93 reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section location-section" id="location">
+  <div class="section-inner">
+    <div class="section-tag reveal">Visit Us</div>
+    <div class="section-title reveal">Near the <em>Park Cities</em></div>
+
+    <div class="location-grid">
+      <div class="location-info-card reveal">
+        <h3>Panini Bakery & Cakes</h3>
+        <div class="location-detail">
+          <div class="location-detail-icon">📍</div>
+          <div class="location-detail-text">
+            <h4>Address</h4>
+            <p>6063 Sherry Ln, Dallas, TX 75225</p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">📞</div>
+          <div class="location-detail-text">
+            <h4>Phone</h4>
+            <p><a href="tel:2143631225">214-363-1225</a></p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">✉️</div>
+          <div class="location-detail-text">
+            <h4>Email</h4>
+            <p><a href="mailto:paninibakery@yahoo.com">paninibakery@yahoo.com</a></p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">🌐</div>
+          <div class="location-detail-text">
+            <h4>Follow Us</h4>
+            <p><a href="https://www.instagram.com/paninibakery/" target="_blank">@paninibakery</a> · <a href="https://www.facebook.com/PaniniBakeryandCakes/" target="_blank">Facebook</a></p>
+          </div>
+        </div>
+
+        <div class="location-hours">
+          <h4>Hours of Operation</h4>
+          <div class="hours-row"><span class="day">Tuesday</span><span class="time">10:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Wednesday</span><span class="time">10:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Thursday</span><span class="time">10:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Friday</span><span class="time">10:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">10:00 AM – 4:00 PM</span></div>
+          <div class="hours-row closed"><span class="day">Sunday</span><span class="time">Closed</span></div>
+          <div class="hours-row closed"><span class="day">Monday</span><span class="time">Closed</span></div>
+        </div>
+      </div>
+
+      <div class="location-map reveal reveal-delay-1">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3353.0!2d-96.796!3d32.856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864e9f0a0b0b0b0b%3A0x0!2s6063+Sherry+Ln%2C+Dallas%2C+TX+75225!5e0!3m2!1sen!2sus!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-content reveal">
+    <h2>Ready to Design <em>Your Dream Cake?</em></h2>
+    <p>Schedule a personal consultation and tasting with Jeff and Sophie. Every cake starts with your vision — we bring it to life with 30 years of craftsmanship.</p>
+    <div class="cta-btns">
+      <a href="tel:2143631225" class="btn-primary">Call 214-363-1225</a>
+      <a href="mailto:paninibakery@yahoo.com" class="btn-outline">Email Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Panini<span>Bakery & Cakes</span></a>
+      <p>Family-owned bakery near the Park Cities, handcrafting custom wedding cakes, celebration cakes, and sweet treats since 1994. Founded by classically-trained pastry chef Jeff Rotundo.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/paninibakery/" target="_blank" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com/PaniniBakeryandCakes/" target="_blank" aria-label="Facebook">FB</a>
+        <a href="https://www.yelp.com/biz/panini-bakery-and-cakes-dallas" target="_blank" aria-label="Yelp">Y!</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Cakes</h4>
+      <ul>
+        <li><a href="#specialties">Wedding Cakes</a></li>
+        <li><a href="#specialties">Bridal Cakes</a></li>
+        <li><a href="#specialties">Groom's Cakes</a></li>
+        <li><a href="#specialties">Celebration Cakes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Treats</h4>
+      <ul>
+        <li><a href="#menu">Signature Cakes</a></li>
+        <li><a href="#menu">Decorated Cookies</a></li>
+        <li><a href="#menu">Cupcakes</a></li>
+        <li><a href="#menu">Tasting Box</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#location">Hours & Location</a></li>
+        <li><a href="#contact">Book a Tasting</a></li>
+        <li><a href="tel:2143631225">214-363-1225</a></li>
+        <li><a href="mailto:paninibakery@yahoo.com">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Panini Bakery & Cakes. All rights reserved.</span>
+    <span>6063 Sherry Ln, Dallas, TX 75225</span>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu toggle
+document.getElementById('mobileToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Intersection Observer for reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Menu tabs
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Highlight today's hours
+const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const today = days[new Date().getDay()];
+document.querySelectorAll('.hours-row').forEach(row => {
+  if (row.querySelector('.day').textContent === today) {
+    row.classList.add('today');
+  }
+});
+</script>
+
+</body>
+</html>
